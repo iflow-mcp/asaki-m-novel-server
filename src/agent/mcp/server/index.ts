@@ -65,8 +65,8 @@ export class MCPServer {
 
         // ... set up server resources, tools, and prompts ...
 
-        // Connect to the MCP server
-        await this.mcpServer.connect(transport)
+        // Connect to the MCP server using type assertion to bypass strict optional property types
+        await this.mcpServer.connect(transport as any)
       }
       else {
         // Invalid request

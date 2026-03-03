@@ -37,8 +37,9 @@ export async function getCharacters(_req: Request, res: Response, next: NextFunc
 export async function getCharacter(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const { characterId } = req.params
+    const id = Array.isArray(characterId) ? characterId[0] : characterId
 
-    if (!characterId) {
+    if (!id) {
       const response: ApiResponse = {
         success: false,
         error: '角色卡ID不能为空',
@@ -47,7 +48,7 @@ export async function getCharacter(req: Request, res: Response, next: NextFuncti
       return
     }
 
-    const character = await characterService.getCharacter(characterId)
+    const character = await characterService.getCharacter(id)
 
     if (!character) {
       const response: ApiResponse = {
@@ -110,9 +111,10 @@ export async function createCharacter(req: Request, res: Response, next: NextFun
 export async function updateCharacter(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const { characterId } = req.params
+    const id = Array.isArray(characterId) ? characterId[0] : characterId
     const updates: UpdateCharacterRequest = req.body
 
-    if (!characterId) {
+    if (!id) {
       const response: ApiResponse = {
         success: false,
         error: '角色卡ID不能为空',
@@ -121,7 +123,7 @@ export async function updateCharacter(req: Request, res: Response, next: NextFun
       return
     }
 
-    const character = await characterService.updateCharacter(characterId, updates)
+    const character = await characterService.updateCharacter(id, updates)
 
     if (!character) {
       const response: ApiResponse = {
@@ -152,8 +154,9 @@ export async function updateCharacter(req: Request, res: Response, next: NextFun
 export async function deleteCharacter(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const { characterId } = req.params
+    const id = Array.isArray(characterId) ? characterId[0] : characterId
 
-    if (!characterId) {
+    if (!id) {
       const response: ApiResponse = {
         success: false,
         error: '角色卡ID不能为空',
@@ -162,7 +165,7 @@ export async function deleteCharacter(req: Request, res: Response, next: NextFun
       return
     }
 
-    const deleted = await characterService.deleteCharacter(characterId)
+    const deleted = await characterService.deleteCharacter(id)
 
     if (!deleted) {
       const response: ApiResponse = {
